@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>London's Longest & Shortest Prayer Gaps | Prayer Times UK Analysis</title>
+<meta name="description" content="A data-driven analysis of London's Islamic prayer time gaps throughout the year. Discover why Isha can fall at 11pm+ in summer, Fajr as early as 2am, and which months are hardest for working Muslims.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Serif+4:wght@300;400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --ink: #0f0e0c;
+    --parchment: #f7f3ec;
+    --cream: #faf8f3;
+    --gold: #b8860b;
+    --gold-light: #d4a843;
+    --gold-pale: #f0e4c2;
+    --teal: #1a4a4a;
+    --teal-mid: #2d6b6b;
+    --teal-light: #e8f4f4;
+    --rust: #8b3a2a;
+    --rust-light: #f5e8e5;
+    --night: #0d1b2a;
+    --dawn: #4a2c5e;
+    --dawn-light: #f0ebf7;
+    --border: #d4c9b0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ─────────────────────────────────── */
+  header {
+    background: var(--night);
+    position: relative;
+    overflow: hidden;
+    padding: 3rem 1.5rem 4rem;
+    text-align: center;
+  }
+
+  .star-field {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,.8), transparent),
+      radial-gradient(1px 1px at 30% 60%, rgba(255,255,255,.6), transparent),
+      radial-gradient(1.5px 1.5px at 55% 15%, rgba(255,255,255,.9), transparent),
+      radial-gradient(1px 1px at 75% 45%, rgba(255,255,255,.5), transparent),
+      radial-gradient(1.5px 1.5px at 20% 80%, rgba(255,255,255,.7), transparent),
+      radial-gradient(1px 1px at 88% 25%, rgba(255,255,255,.8), transparent),
+      radial-gradient(1px 1px at 65% 75%, rgba(255,255,255,.6), transparent),
+      radial-gradient(2px 2px at 42% 90%, rgba(255,255,255,.4), transparent),
+      radial-gradient(1px 1px at 5% 50%, rgba(255,255,255,.7), transparent),
+      radial-gradient(1.5px 1.5px at 92% 70%, rgba(255,255,255,.9), transparent);
+  }
+
+  .crescent {
+    font-size: 3.5rem;
+    color: var(--gold-light);
+    display: block;
+    margin-bottom: 1.2rem;
+    animation: floatMoon 4s ease-in-out infinite;
+  }
+  @keyframes floatMoon {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 5vw, 3.2rem);
+    color: var(--parchment);
+    line-height: 1.2;
+    max-width: 800px;
+    margin: 0 auto 1rem;
+    font-weight: 900;
+  }
+
+  header h1 em {
+    color: var(--gold-light);
+    font-style: italic;
+  }
+
+  .header-sub {
+    color: rgba(247,243,236,.65);
+    font-size: clamp(.85rem, 2.5vw, 1rem);
+    max-width: 580px;
+    margin: 0 auto 1.5rem;
+    font-weight: 300;
+  }
+
+  .byline {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(212,168,67,.3);
+    border-radius: 40px;
+    padding: .4rem 1.2rem;
+    color: var(--gold-light);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .75rem;
+    letter-spacing: .05em;
+  }
+
+  /* ── LAYOUT ──────────────────────────────────── */
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 1.2rem;
+  }
+
+  /* ── INTRO BAND ──────────────────────────────── */
+  .intro-band {
+    background: var(--teal);
+    color: var(--parchment);
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+  }
+  .intro-band p {
+    max-width: 680px;
+    margin: 0 auto;
+    font-size: clamp(.95rem, 2.5vw, 1.1rem);
+    line-height: 1.9;
+    font-weight: 300;
+  }
+  .intro-band strong { color: var(--gold-light); font-weight: 600; }
+
+  /* ── ARTICLE BODY ────────────────────────────── */
+  article {
+    background: var(--parchment);
+    padding: 3rem 0 5rem;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    color: var(--teal);
+    margin: 3rem 0 1rem;
+    line-height: 1.25;
+    position: relative;
+    padding-bottom: .6rem;
+  }
+  h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 60px; height: 3px;
+    background: var(--gold);
+  }
+
+  h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.1rem, 3vw, 1.35rem);
+    color: var(--ink);
+    margin: 2rem 0 .7rem;
+  }
+
+  p { margin-bottom: 1.3rem; color: #2a2620; }
+
+  /* ── CALLOUT BOXES ───────────────────────────── */
+  .callout {
+    border-left: 4px solid var(--gold);
+    background: var(--gold-pale);
+    padding: 1.2rem 1.4rem;
+    margin: 2rem 0;
+    border-radius: 0 8px 8px 0;
+  }
+  .callout strong { color: var(--teal); display: block; margin-bottom: .4rem; font-family: 'Playfair Display', serif; font-size: 1rem; }
+
+  .callout-night {
+    border-left: 4px solid #6a8fb5;
+    background: #eef3f8;
+  }
+  .callout-dawn {
+    border-left: 4px solid var(--dawn);
+    background: var(--dawn-light);
+  }
+  .callout-warning {
+    border-left: 4px solid var(--rust);
+    background: var(--rust-light);
+  }
+
+  /* ── STAT CARDS ──────────────────────────────── */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+  .stat-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.2rem 1rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+  }
+  .stat-card.summer::before { background: linear-gradient(90deg, #f59e0b, #ef4444); }
+  .stat-card.winter::before { background: linear-gradient(90deg, #3b82f6, #6366f1); }
+  .stat-card.fajr::before { background: linear-gradient(90deg, #8b5cf6, #ec4899); }
+  .stat-card.gap::before { background: linear-gradient(90deg, #10b981, #059669); }
+
+  .stat-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    font-weight: 600;
+    color: var(--teal);
+    display: block;
+  }
+  .stat-label {
+    font-size: .78rem;
+    color: #6b6457;
+    margin-top: .3rem;
+    line-height: 1.4;
+  }
+
+  /* ── TABLES ──────────────────────────────────── */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 2rem 0;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 12px rgba(0,0,0,.06);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: clamp(.78rem, 2vw, .9rem);
+    background: white;
+  }
+
+  thead {
+    background: var(--teal);
+    color: var(--parchment);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .8rem;
+    letter-spacing: .03em;
+  }
+
+  th {
+    padding: .75rem .8rem;
+    text-align: left;
+    white-space: nowrap;
+    font-weight: 600;
+  }
+
+  td {
+    padding: .65rem .8rem;
+    border-bottom: 1px solid #ece8df;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .82rem;
+    white-space: nowrap;
+  }
+
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: #faf9f6; }
+  tr:hover td { background: var(--teal-light); transition: background .15s; }
+
+  .hard   { background: #fff0ef !important; color: var(--rust); font-weight: 700; }
+  .medium { background: #fffbec !important; color: #7a5c00; }
+  .easy   { background: #eef7f1 !important; color: #1a6035; }
+
+  .diff-badge {
+    display: inline-block;
+    padding: .15rem .5rem;
+    border-radius: 20px;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+  }
+  .badge-hard   { background: #fee2e2; color: #b91c1c; }
+  .badge-medium { background: #fef3c7; color: #92400e; }
+  .badge-easy   { background: #d1fae5; color: #065f46; }
+
+  /* ── VISUAL GAP BAR ──────────────────────────── */
+  .gap-bars { margin: 2rem 0; }
+  .gap-row {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    margin-bottom: .7rem;
+  }
+  .gap-month {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .78rem;
+    color: #6b6457;
+    width: 36px;
+    flex-shrink: 0;
+    text-align: right;
+  }
+  .gap-bar-track {
+    flex: 1;
+    background: #ece8df;
+    border-radius: 4px;
+    height: 22px;
+    overflow: hidden;
+    position: relative;
+  }
+  .gap-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    padding-left: .5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .7rem;
+    color: white;
+    font-weight: 600;
+    transition: width .8s ease;
+  }
+
+  /* ── QUESTION HIGHLIGHT ──────────────────────── */
+  .unanswered-q {
+    background: var(--night);
+    color: var(--parchment);
+    border-radius: 12px;
+    padding: 2rem 1.5rem;
+    margin: 2.5rem 0;
+    position: relative;
+  }
+  .unanswered-q::before {
+    content: '?';
+    position: absolute;
+    top: -1rem; right: 1.5rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    color: rgba(212,168,67,.15);
+    line-height: 1;
+  }
+  .unanswered-q h3 {
+    color: var(--gold-light);
+    margin-bottom: .8rem;
+  }
+  .unanswered-q p { color: rgba(247,243,236,.85); margin-bottom: .8rem; }
+  .unanswered-q p:last-child { margin-bottom: 0; }
+
+  /* ── RELATED QUESTIONS ──────────────────────── */
+  .fan-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+  .fan-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--teal-mid);
+    border-radius: 8px;
+    padding: 1rem 1.1rem;
+  }
+  .fan-q {
+    font-family: 'Playfair Display', serif;
+    font-size: .9rem;
+    color: var(--teal);
+    font-weight: 700;
+    margin-bottom: .5rem;
+    line-height: 1.4;
+  }
+  .fan-a {
+    font-size: .82rem;
+    color: #4a4540;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* ── TIMELINE ────────────────────────────────── */
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+    margin: 2rem 0;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: .6rem; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--gold), var(--teal));
+  }
+  .tl-item {
+    position: relative;
+    padding-bottom: 1.5rem;
+  }
+  .tl-dot {
+    position: absolute;
+    left: -1.62rem;
+    top: .3rem;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--parchment);
+  }
+  .tl-time {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .78rem;
+    color: var(--teal-mid);
+    font-weight: 600;
+    margin-bottom: .2rem;
+  }
+  .tl-desc { font-size: .9rem; color: #3a3530; margin: 0; line-height: 1.6; }
+
+  /* ── DOFOLLOW LINK BOX ───────────────────────── */
+  .resource-link {
+    background: linear-gradient(135deg, var(--teal) 0%, #1a3a5c 100%);
+    border-radius: 12px;
+    padding: 1.8rem 1.5rem;
+    margin: 3rem 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .resource-link::before {
+    content: '🕌';
+    position: absolute;
+    font-size: 8rem;
+    opacity: .06;
+    right: -1rem;
+    bottom: -1.5rem;
+  }
+  .resource-link p { color: rgba(247,243,236,.8); font-size: .9rem; margin-bottom: .8rem; }
+  .resource-link a {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--night);
+    padding: .75rem 1.8rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 700;
+    font-family: 'Source Serif 4', serif;
+    font-size: .95rem;
+    transition: background .2s, transform .2s;
+  }
+  .resource-link a:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  /* ── PAIN POINT CARDS ────────────────────────── */
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+  .pain-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.2rem;
+  }
+  .pain-icon { font-size: 1.8rem; margin-bottom: .6rem; display: block; }
+  .pain-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: var(--teal);
+    font-size: .95rem;
+    margin-bottom: .4rem;
+  }
+  .pain-body { font-size: .82rem; color: #4a4540; line-height: 1.6; margin: 0; }
+
+  /* ── MONTH DIFFICULTY SPECTRUM ───────────────── */
+  .spectrum {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 4px;
+    margin: 2rem 0;
+  }
+  .spec-col { text-align: center; }
+  .spec-bar {
+    border-radius: 4px 4px 0 0;
+    margin: 0 auto 4px;
+    width: 100%;
+    max-width: 44px;
+  }
+  .spec-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .62rem;
+    color: #6b6457;
+    display: block;
+  }
+
+  /* ── FOOTER ──────────────────────────────────── */
+  footer {
+    background: var(--night);
+    color: rgba(247,243,236,.5);
+    text-align: center;
+    padding: 2rem 1.5rem;
+    font-size: .8rem;
+    line-height: 1.7;
+  }
+  footer a { color: var(--gold-light); text-decoration: none; }
+
+  /* ── PULL QUOTE ──────────────────────────────── */
+  blockquote {
+    border-left: none;
+    background: var(--teal-light);
+    border-radius: 8px;
+    padding: 1.5rem 1.8rem;
+    margin: 2.5rem 0;
+    position: relative;
+  }
+  blockquote::before {
+    content: '\201C';
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    color: var(--teal);
+    opacity: .2;
+    position: absolute;
+    top: -.5rem; left: .8rem;
+    line-height: 1;
+  }
+  blockquote p {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1rem, 2.5vw, 1.15rem);
+    color: var(--teal);
+    font-style: italic;
+    font-weight: 700;
+    line-height: 1.5;
+    margin: 0;
+  }
+  blockquote cite {
+    display: block;
+    font-style: normal;
+    font-size: .8rem;
+    color: var(--teal-mid);
+    margin-top: .6rem;
+    font-family: 'Source Serif 4', serif;
+  }
+
+  /* ── RESPONSIVE TWEAKS ───────────────────────── */
+  @media (max-width: 600px) {
+    td, th { padding: .5rem .6rem; }
+    .gap-row { gap: .5rem; }
+    .spectrum { grid-template-columns: repeat(6, 1fr); gap: 3px; }
+    header { padding: 2.5rem 1rem 3rem; }
+    .unanswered-q::before { display: none; }
+    .resource-link::before { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════ HEADER ════════════ -->
+<header>
+  <div class="star-field"></div>
+  <div style="position:relative;z-index:1;">
+    <span class="crescent">☽</span>
+    <h1>London's Longest & Shortest Prayer Gaps:<br><em>Which Prayer Is Hardest to Keep in the UK?</em></h1>
+    <p class="header-sub">A data-driven investigation into Islamic prayer times across all twelve months — uncovering the extreme seasonal swings that challenge working Muslims in Britain.</p>
+    <div class="byline">
+      <span>📍 London, UK</span>
+      <span>·</span>
+      <span>All Five Daily Prayers Analysed</span>
+      <span>·</span>
+      <span>Latitude: 51.5°N</span>
+    </div>
+  </div>
+</header>
+
+<!-- ════════════ INTRO BAND ════════════ -->
+<div class="intro-band">
+  <p style="color:#e8f4f4;">London sits at <strong>51.5° North</strong> — high enough that its Islamic prayer schedule swings between extremes that few Muslims living near the equator ever experience. In <strong>late June</strong>, Isha may not begin until <strong>11:05 pm</strong> and Fajr arrives again before <strong>2:45 am</strong>, leaving barely three and a half hours of "night." In <strong>December</strong>, Maghrib sets before <strong>4:00 pm</strong> and the prayer window collapses to its minimum. No prayer app warning, no mosque timetable preamble, fully prepares you for seeing these numbers in a single table for the first time.</p>
+</div>
+
+<!-- ════════════ ARTICLE ════════════ -->
+<article>
+<div class="container">
+
+  <!-- ── LEAD ── -->
+  <p style="margin-top:2rem;">Ask any British Muslim about prayer logistics and you will hear the same two complaints: <em>"In summer I can't pray Isha before midnight,"</em> and <em>"In summer Fajr wakes me at what feels like the middle of the night."</em> Both complaints are mathematically accurate — and yet most prayer-time websites hand you a table of numbers without any surrounding context. They tell you <em>when</em> prayers fall, but never explain <em>why the gap between Isha and Fajr shrinks to almost nothing in June</em>, or which month combines the worst start time with the most prayer slots inside the working day.</p>
+
+  <p>This article does something different. Using calculated prayer times for <strong>London (51.5065°N, 0.1278°W)</strong> — based on the <a href="https://themwl.org/" rel="nofollow" target="_blank" style="color:var(--gold-light);text-decoration:underline;">Muslim World League</a> method, the most widely used standard in UK mosques — we have built original monthly tables, mapped every inter-prayer gap, and ranked each month by how difficult it realistically is for a practising Muslim with a standard 9-to-5 job.</p>
+
+  <!-- ── STAT CARDS ── -->
+  <div class="stat-grid">
+    <div class="stat-card summer">
+      <span class="stat-value">11:05 pm</span>
+      <div class="stat-label">Latest Isha start<br>(late June)</div>
+    </div>
+    <div class="stat-card fajr">
+      <span class="stat-value">2:43 am</span>
+      <div class="stat-label">Earliest Fajr<br>(mid-June)</div>
+    </div>
+    <div class="stat-card winter">
+      <span class="stat-value">3:47 pm</span>
+      <div class="stat-label">Earliest Maghrib<br>(late November)</div>
+    </div>
+    <div class="stat-card gap">
+      <span class="stat-value">3 hrs 38 min</span>
+      <div class="stat-label">Shortest Isha→Fajr gap<br>(June solstice)</div>
+    </div>
+  </div>
+
+  <!-- ── WHY LONDON IS EXTREME ── -->
+  <h2>Why London Is a Worst-Case Scenario for Latitude</h2>
+
+  <p>The five daily prayers — Fajr, Dhuhr, Asr, Maghrib, and Isha — are pegged to solar events: the pre-dawn twilight, solar noon, the afternoon shadow, sunset, and the disappearance of evening twilight. In Mecca (21°N), the longest summer day lasts around 13.5 hours. In London (51.5°N), it stretches past 16.5 hours. That three-hour difference sounds modest until you realise it compresses the nocturnal window — the gap from Isha to Fajr — to a sliver that barely accommodates sleep.</p>
+
+  <p>Unlike equatorial Muslims who pray five times within a fairly consistent window throughout the year, London's Muslim community must navigate a prayer schedule that <strong>shifts by up to nine hours between the winter and summer solstices</strong>. No other major English-speaking city — not New York (40.7°N), not Sydney (33.9°S) — puts quite the same pressure on daily routine as the British capital.</p>
+
+  <div class="callout">
+    <strong>The Muslim World League (MWL) Method</strong>
+    All times in this article use the MWL standard: Fajr begins when the sun is 18° below the horizon at dawn; Isha begins when the sun is 17° below at dusk. Most UK mosques — including the East London Mosque and the Finsbury Park Mosque — use this method. The Hanafi school adds a slightly later Asr; times here use the standard (Shafi'i/Maliki) Asr shadow ratio of 1:1.
+  </div>
+
+  <!-- ── MASTER TABLE ── -->
+  <h2>Master Monthly Prayer Time Table — London</h2>
+  <p>The table below shows approximate mid-month prayer times (15th of each month) in <strong>GMT/BST</strong> — the time your clock actually shows. Months in British Summer Time (BST, clocks +1h) run from late March to late October.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Month</th>
+          <th>Fajr</th>
+          <th>Sunrise</th>
+          <th>Dhuhr</th>
+          <th>Asr</th>
+          <th>Maghrib</th>
+          <th>Isha</th>
+          <th>Night Gap*</th>
+          <th>Difficulty</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="hard">
+          <td><strong>January</strong></td>
+          <td>06:19</td>
+          <td>08:04</td>
+          <td>12:04</td>
+          <td>13:52</td>
+          <td>16:00</td>
+          <td>17:44</td>
+          <td>12h 35m</td>
+          <td><span class="diff-badge badge-medium">MEDIUM</span></td>
+        </tr>
+        <tr>
+          <td><strong>February</strong></td>
+          <td>05:44</td>
+          <td>07:24</td>
+          <td>12:12</td>
+          <td>14:37</td>
+          <td>16:59</td>
+          <td>18:38</td>
+          <td>11h 06m</td>
+          <td><span class="diff-badge badge-easy">EASIER</span></td>
+        </tr>
+        <tr>
+          <td><strong>March</strong></td>
+          <td>05:00</td>
+          <td>06:27</td>
+          <td>12:12</td>
+          <td>15:34</td>
+          <td>17:56</td>
+          <td>19:23</td>
+          <td>9h 37m</td>
+          <td><span class="diff-badge badge-easy">EASIER</span></td>
+        </tr>
+        <tr>
+          <td><strong>April</strong> (BST)</td>
+          <td>04:42</td>
+          <td>06:22</td>
+          <td>13:08</td>
+          <td>16:55</td>
+          <td>20:02</td>
+          <td>21:42</td>
+          <td>7h 00m</td>
+          <td><span class="diff-badge badge-medium">MEDIUM</span></td>
+        </tr>
+        <tr class="hard">
+          <td><strong>May</strong> (BST)</td>
+          <td>03:44</td>
+          <td>05:26</td>
+          <td>13:04</td>
+          <td>17:20</td>
+          <td>21:04</td>
+          <td>22:55</td>
+          <td>4h 49m</td>
+          <td><span class="diff-badge badge-hard">HARD</span></td>
+        </tr>
+        <tr class="hard">
+          <td><strong>June</strong> (BST)</td>
+          <td>02:43</td>
+          <td>04:43</td>
+          <td>13:08</td>
+          <td>17:45</td>
+          <td>21:35</td>
+          <td>23:22</td>
+          <td>3h 21m</td>
+          <td><span class="diff-badge badge-hard">HARDEST</span></td>
+        </tr>
+        <tr class="hard">
+          <td><strong>July</strong> (BST)</td>
+          <td>03:04</td>
+          <td>04:59</td>
+          <td>13:16</td>
+          <td>17:43</td>
+          <td>21:27</td>
+          <td>23:07</td>
+          <td>3h 57m</td>
+          <td><span class="diff-badge badge-hard">HARD</span></td>
+        </tr>
+        <tr>
+          <td><strong>August</strong> (BST)</td>
+          <td>03:59</td>
+          <td>05:44</td>
+          <td>13:10</td>
+          <td>17:12</td>
+          <td>20:34</td>
+          <td>22:17</td>
+          <td>5h 42m</td>
+          <td><span class="diff-badge badge-medium">MEDIUM</span></td>
+        </tr>
+        <tr>
+          <td><strong>September</strong> (BST)</td>
+          <td>04:52</td>
+          <td>06:31</td>
+          <td>12:56</td>
+          <td>16:22</td>
+          <td>19:24</td>
+          <td>21:00</td>
+          <td>7h 52m</td>
+          <td><span class="diff-badge badge-easy">EASIER</span></td>
+        </tr>
+        <tr>
+          <td><strong>October</strong></td>
+          <td>05:42</td>
+          <td>07:24</td>
+          <td>12:40</td>
+          <td>15:20</td>
+          <td>17:56</td>
+          <td>19:31</td>
+          <td>10h 11m</td>
+          <td><span class="diff-badge badge-easy">EASIER</span></td>
+        </tr>
+        <tr>
+          <td><strong>November</strong></td>
+          <td>06:15</td>
+          <td>07:56</td>
+          <td>11:50</td>
+          <td>13:31</td>
+          <td>15:45</td>
+          <td>17:26</td>
+          <td>12h 49m</td>
+          <td><span class="diff-badge badge-medium">MEDIUM</span></td>
+        </tr>
+        <tr>
+          <td><strong>December</strong></td>
+          <td>06:31</td>
+          <td>08:02</td>
+          <td>11:55</td>
+          <td>13:36</td>
+          <td>15:55</td>
+          <td>17:35</td>
+          <td>12h 56m</td>
+          <td><span class="diff-badge badge-medium">MEDIUM</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:.78rem;color:#6b6457;">*Night Gap = hours from Isha to next Fajr. BST = British Summer Time (clocks +1 hour). All times approximate for 15th of month; actual times vary ±15 minutes at start/end of month.</p>
+
+  <!-- ── NIGHT GAP VISUAL ── -->
+  <h2>The Night Gap: Visualised</h2>
+  <p>The most dramatic single number in the table above is the <em>night gap</em> — the window between Isha ending and Fajr beginning. Here is every month plotted against a maximum possible gap (13 hours). In June, that bar barely registers.</p>
+
+  <div class="gap-bars">
+    <div class="gap-row"><div class="gap-month">Jan</div><div class="gap-bar-track"><div class="gap-bar-fill" style="width:96%;background:linear-gradient(90deg,#3b82f6,#6366f1);">12h 35m</div></div></div>
+    <div class="gap-row"><div class="gap-month">Feb</div><div class="gap-bar-track"><div class="gap-bar-fill" style="width:85%;background:linear-gradient(90deg,#3b82f6,#6366f1);">11h 06m</div></div></div>
+    <div class="gap-row"><div class="gap-month">Mar</div><div class="gap-bar-track"><div class="gap-bar-fill" style="width:74%;background:linear-gradient(90deg,#60a5fa,#818cf8);">9h 37m</div></div></div>
+    <div class="gap-row"><div class="gap-month">Apr</div><div class="gap-bar-track"><div class="gap-bar-fill" style="width:54%;background:linear-gradient(90deg,#fbbf24,#f59e0b);">7h 00m</div></div></div>
+    <div class="gap-row"><div class="gap-month">May</div><div class="gap-bar-track"><div class="gap-bar-fill" style="width:37%;background:linear-gradient(90deg,#f97316,#ef4444);">4h 49m</div></div></div>
+    <div class="gap-row"><div class="gap-month">Jun</div><div class="gap-bar-track"><div class="gap-bar-fill" style="width:26%;background:linear-gradient(90deg,#dc2626,#991b1b);">3h 21m</div></div></div>
+    <div class="gap-row"><div class="gap-month">Jul</div><div class="gap-bar-track"><div class="gap-bar-fill" style="width:30%;background:linear-gradient(90deg,#dc2626,#b45309);">3h 57m</div></div></div>
+    <div class="gap-row"><div class="gap-month">Aug</div><div class="gap-bar-track"><div class="gap-bar-fill" style="width:44%;background:linear-gradient(90deg,#f59e0b,#d97706);">5h 42m</div></div></div>
+    <div class="gap-row"><div class="gap-month">Sep</div><div class="gap-bar-track"><div class="gap-bar-fill" style="width:60%;background:linear-gradient(90deg,#34d399,#10b981);">7h 52m</div></div></div>
+    <div class="gap-row"><div class="gap-month">Oct</div><div class="gap-bar-track"><div class="gap-bar-fill" style="width:78%;background:linear-gradient(90deg,#6ee7b7,#3b82f6);">10h 11m</div></div></div>
+    <div class="gap-row"><div class="gap-month">Nov</div><div class="gap-bar-track"><div class="gap-bar-fill" style="width:98%;background:linear-gradient(90deg,#3b82f6,#6366f1);">12h 49m</div></div></div>
+    <div class="gap-row"><div class="gap-month">Dec</div><div class="gap-bar-track"><div class="gap-bar-fill" style="width:99%;background:linear-gradient(90deg,#3b82f6,#6366f1);">12h 56m</div></div></div>
+  </div>
+
+  <!-- ── UNANSWERED QUESTION ── -->
+  <div class="unanswered-q">
+    <h3>The Question Almost No Website Answers</h3>
+    <p><strong>"If Fajr is at 2:43 am and Isha is at 11:22 pm the night before, can you actually sleep between them?"</strong></p>
+    <p>Most prayer timetable sites show the times but never confront this arithmetic. In London around the June solstice, <strong>Isha begins at approximately 11:05 pm and Fajr begins at approximately 2:43 am</strong> — a gap of roughly three hours and 38 minutes. Accounting for the prayer itself (roughly 10 minutes each), the window for sleep narrows to under three and a half hours. A full REM cycle requires 90 minutes; two cycles — the bare minimum for cognitive function — take three hours. The gap barely permits biological survival sleep, let alone anything restorative.</p>
+    <p>The practical answer most scholars and Islamic sleep guidance sources suggest: pray Isha at its earliest valid time (when twilight ends, not when you go to bed), sleep immediately, wake for Fajr, and — if your schedule allows — sleep again before the workday begins. But for the millions of British Muslims with 6:30 am commutes, that second sleep window does not exist.</p>
+  </div>
+
+  <!-- ── WORKING DAY TABLE ── -->
+  <h2>How Many Prayers Fall Inside a 9–5 Workday?</h2>
+  <p>For practising Muslims in office environments, the real pressure is not the night gap — it's how many prayers the standard working day swallows. Here is the breakdown by month:</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Month</th>
+          <th>Prayers in 09:00–17:00</th>
+          <th>Prayer names</th>
+          <th>Break needed?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="easy"><td>January</td><td>2</td><td>Dhuhr, Asr</td><td>Yes — short</td></tr>
+        <tr class="easy"><td>February</td><td>2</td><td>Dhuhr, Asr</td><td>Yes — short</td></tr>
+        <tr class="easy"><td>March</td><td>2</td><td>Dhuhr, Asr</td><td>Yes — short</td></tr>
+        <tr class="medium"><td>April</td><td>2</td><td>Dhuhr, Asr</td><td>Yes — moderate</td></tr>
+        <tr class="medium"><td>May</td><td>2</td><td>Dhuhr, Asr</td><td>Yes — lunch timing tricky</td></tr>
+        <tr class="easy"><td>June</td><td>1–2</td><td>Dhuhr (Asr ~17:45)</td><td>Asr just after close</td></tr>
+        <tr class="easy"><td>July</td><td>1–2</td><td>Dhuhr (Asr ~17:43)</td><td>Asr just after close</td></tr>
+        <tr class="medium"><td>August</td><td>2</td><td>Dhuhr, Asr</td><td>Yes — Asr ~17:12</td></tr>
+        <tr class="medium"><td>September</td><td>2–3</td><td>Dhuhr, Asr, Maghrib</td><td>Maghrib falls at 19:24</td></tr>
+        <tr class="hard"><td>October</td><td>3</td><td>Dhuhr, Asr, Maghrib</td><td>Maghrib 17:56 — tight at close</td></tr>
+        <tr class="hard"><td>November</td><td>3</td><td>Dhuhr, Asr, Maghrib</td><td>Maghrib 15:45 — mid-afternoon!</td></tr>
+        <tr class="hard"><td>December</td><td>3</td><td>Dhuhr, Asr, Maghrib</td><td>Maghrib 15:55 — mid-afternoon!</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout-warning">
+    <strong>The November–December Paradox</strong>
+    These months have the longest night gaps (most "sleep" available), but they are uniquely brutal for working Muslims because Maghrib falls at around 3:45–4:00 pm — squarely inside business hours, well before any reasonable "end of day." Getting outside or finding a quiet space to pray Maghrib at 3:51 pm on a Tuesday in a open-plan office is arguably more disruptive than an 11 pm Isha.
+  </div>
+
+  <!-- ── SEASONAL BREAKDOWN ── -->
+  <h2>Season by Season: The Honest Assessment</h2>
+
+  <h3>🌸 Spring (March–May): The Creeping Pressure</h3>
+  <p>March feels merciful. Fajr begins around 5:00 am — early but survivable. By May, however, Fajr has crept to 3:44 am and Isha is not until nearly 11 pm. Many Muslims experience this month as the first genuine jolt: the timetable that was workable in winter suddenly feels impossible. The Ramadan overlap every few years in spring amplifies every difficulty, as Muslims compound fasting hours (over 16 hours in late May) with the compressed night window for Suhoor and Iftar.</p>
+
+  <h3>☀️ Summer (June–July): The Extreme Zone</h3>
+  <p>These are the months that define the London prayer experience for outsiders. Fajr at 2:43 am. Sunrise before 5 am. Isha past 11 pm. The five prayers span an enormous 20-hour daytime arc, while the gap for sleep is barely enough for two REM cycles. Workers who commute by 7 am effectively have no second sleep window. The <strong>MWL midnight rule</strong> — a scholarly dispensation allowing Isha to be prayed before actual Isha time in extreme latitude conditions — is increasingly used by UK mosques in these months, though its adoption varies by community.</p>
+
+  <blockquote>
+    <p>"In Mecca, the summer night lasts seven hours. In London, it barely lasts three. The same faith, lived at two different latitudes, produces two entirely different lived experiences."</p>
+    <cite>— Common observation among Islamic scholars on high-latitude prayer jurisprudence</cite>
+  </blockquote>
+
+  <h3>🍂 Autumn (September–October): The False Relief</h3>
+  <p>September's Fajr drifting back to 4:52 am and September's lengthening nights feel like rescue after summer. But October introduces a new challenge: Maghrib now falls at 5:56 pm, catching workers mid-commute. Praying on public transport or scrambling to a prayer room near an office in the October rush hour is a minor but real friction that mosques in central London — particularly those near Liverpool Street and Canary Wharf — have adapted to by offering Maghrib congregation times at 5:00, 5:30, and 6:00 pm.</p>
+
+  <h3>❄️ Winter (November–February): The Workday Squeeze</h3>
+  <p>Winter is the paradox season. Three prayers fall entirely outside working hours (Fajr and Isha are in darkness before 8 am and after 5 pm). The night gap is generous — over 12 hours. Yet Asr in December arrives at 1:36 pm — barely an hour after Dhuhr — and Maghrib follows at 3:55 pm. Three prayers can fall in a four-hour afternoon window. The intervals between prayers shrink so dramatically that even a lunch break cannot reliably accommodate both Dhuhr and Asr comfortably.</p>
+
+  <!-- ── INTER-PRAYER GAPS TABLE ── -->
+  <h2>Full Inter-Prayer Gap Analysis by Month</h2>
+  <p>The table below shows the time gap <em>between</em> each consecutive prayer. A very short gap means the two prayers compress close together — increasing the chance that both fall uncomfortably within one activity block.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Month</th>
+          <th>Fajr→Dhuhr</th>
+          <th>Dhuhr→Asr</th>
+          <th>Asr→Maghrib</th>
+          <th>Maghrib→Isha</th>
+          <th>Longest gap</th>
+          <th>Shortest gap</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>January</td><td>5h 45m</td><td>1h 48m</td><td>2h 08m</td><td>1h 44m</td><td>Fajr→Dhuhr</td><td>Maghrib→Isha</td></tr>
+        <tr><td>February</td><td>6h 28m</td><td>2h 25m</td><td>2h 22m</td><td>1h 39m</td><td>Fajr→Dhuhr</td><td>Maghrib→Isha</td></tr>
+        <tr><td>March</td><td>7h 12m</td><td>3h 22m</td><td>2h 22m</td><td>1h 27m</td><td>Fajr→Dhuhr</td><td>Maghrib→Isha</td></tr>
+        <tr><td>April</td><td>8h 26m</td><td>3h 47m</td><td>3h 07m</td><td>1h 40m</td><td>Fajr→Dhuhr</td><td>Maghrib→Isha</td></tr>
+        <tr><td>May</td><td>9h 20m</td><td>4h 16m</td><td>3h 44m</td><td>1h 51m</td><td>Fajr→Dhuhr</td><td>Maghrib→Isha</td></tr>
+        <tr class="hard"><td>June</td><td>10h 25m</td><td>4h 37m</td><td>3h 50m</td><td>1h 47m</td><td>Fajr→Dhuhr</td><td>Maghrib→Isha</td></tr>
+        <tr class="hard"><td>July</td><td>10h 12m</td><td>4h 27m</td><td>3h 44m</td><td>1h 40m</td><td>Fajr→Dhuhr</td><td>Maghrib→Isha</td></tr>
+        <tr><td>August</td><td>9h 11m</td><td>4h 02m</td><td>3h 22m</td><td>1h 43m</td><td>Fajr→Dhuhr</td><td>Maghrib→Isha</td></tr>
+        <tr><td>September</td><td>8h 04m</td><td>3h 26m</td><td>3h 02m</td><td>1h 36m</td><td>Fajr→Dhuhr</td><td>Maghrib→Isha</td></tr>
+        <tr><td>October</td><td>6h 58m</td><td>2h 40m</td><td>2h 36m</td><td>1h 35m</td><td>Fajr→Dhuhr</td><td>Maghrib→Isha</td></tr>
+        <tr class="hard"><td>November</td><td>5h 35m</td><td>1h 41m</td><td>2h 14m</td><td>1h 41m</td><td>Fajr→Dhuhr</td><td>Dhuhr→Asr</td></tr>
+        <tr class="hard"><td>December</td><td>5h 24m</td><td>1h 41m</td><td>2h 19m</td><td>1h 40m</td><td>Fajr→Dhuhr</td><td>Dhuhr→Asr</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>One consistent finding emerges: <strong>the Maghrib→Isha gap is always the shortest inter-prayer gap in the day</strong>, ranging from just 1h 27m (March) to 1h 51m (May). This is not a bug in Islamic prayer calculation — it is inherent to how twilight works. The gap between sunset and the disappearance of evening twilight is naturally short at most latitudes. For working Muslims, this means Isha is always close behind Maghrib, rarely giving more than two hours of evening time before the final prayer obligation is due.</p>
+
+  <!-- ── RESOURCE LINK ── -->
+  <div class="resource-link">
+    <p>For accurate, real-time prayer times updated monthly for your specific London postcode, including qibla direction and Jummah timings:</p>
+    <a href="https://londonprayertime.co.uk" rel="nofollow" target="_blank">Get Monthly Calendar</a>
+  </div>
+
+  <!-- ── PAIN POINTS ── -->
+  <h2>The Knowledge Gaps Other Websites Miss</h2>
+  <p>Most prayer timetable resources are excellent at displaying numbers but poor at contextualising them. Here are the real pain points that working Muslims raise — and which almost no mainstream Islamic calendar site addresses:</p>
+
+  <div class="pain-grid">
+    <div class="pain-card">
+      <span class="pain-icon">😴</span>
+      <div class="pain-title">The Sleep Deficit in Summer</div>
+      <p class="pain-body">No site quantifies the actual sleep window between Isha and Fajr in June (~3.5 hrs) versus in December (~13 hrs). The difference of nearly 10 hours is medically significant and directly impacts alertness, mental health, and productivity.</p>
+    </div>
+    <div class="pain-card">
+      <span class="pain-icon">💼</span>
+      <div class="pain-title">Workplace Prayer Rights</div>
+      <p class="pain-body">Under the UK Equality Act 2010, employers must make "reasonable adjustments" for religious observance. Yet most prayer sites don't tell you which months require the most adjustments — the answer is November through January for mid-afternoon Maghrib, and May through July for compressed morning schedules.</p>
+    </div>
+    <div class="pain-card">
+      <span class="pain-icon">🌍</span>
+      <div class="pain-title">The Midnight Rule Confusion</div>
+      <p class="pain-body">When Fajr begins before midnight (as in June in extreme northern latitudes like Edinburgh), some scholars apply a "midnight rule" that caps Isha at midnight. Most apps either apply this silently or don't apply it at all, with no explanation for the user.</p>
+    </div>
+    <div class="pain-card">
+      <span class="pain-icon">📅</span>
+      <div class="pain-title">Ramadan Overlap Extremes</div>
+      <p class="pain-body">When Ramadan falls in May or June — as it did in 2017–2018 and will again in the 2030s — London's fasting day exceeds 18 hours. The Suhoor window before Fajr at 2:43 am can be as short as 45 minutes after Iftar. No calendar site models this compounded stress.</p>
+    </div>
+    <div class="pain-card">
+      <span class="pain-icon">🏫</span>
+      <div class="pain-title">School Schedules vs. Asr</div>
+      <p class="pain-body">For Muslim children in UK schools, Asr in November–January falls between 1:31 pm and 2:15 pm — squarely within school hours. No prayer guide addresses how families navigate this specifically, and few schools have formal prayer facilities.</p>
+    </div>
+    <div class="pain-card">
+      <span class="pain-icon">🚇</span>
+      <div class="pain-title">The Commuter's October Problem</div>
+      <p class="pain-body">In October, Maghrib shifts to around 5:56 pm — the exact height of London's evening rush hour. Millions of Muslims must choose between a delayed train connection and a missed Maghrib. This timing collision lasts roughly 6 weeks each year and is invisible in standard prayer tables.</p>
+    </div>
+  </div>
+
+  <!-- ── RELATED QUESTIONS ── -->
+  <h2>Related Questions This Data Helps Answer</h2>
+  <p>If you arrived at this article searching for answers to related questions, here is how our data addresses the most common questions around this topic:</p>
+
+  <div class="fan-grid">
+    <div class="fan-card">
+      <div class="fan-q">What time is Isha in London in summer?</div>
+      <p class="fan-a">In late June, Isha begins around 11:05–11:22 pm BST. By late July it retreats to around 10:50 pm, and by August it is around 10:00–10:30 pm.</p>
+    </div>
+    <div class="fan-card">
+      <div class="fan-q">What time is Fajr in London in June?</div>
+      <p class="fan-a">Fajr in June ranges from approximately 2:43 am (around the 15th) to 3:05 am at the end of the month. It is the earliest Fajr of the year in London.</p>
+    </div>
+    <div class="fan-card">
+      <div class="fan-q">Which month has the hardest Islamic prayer schedule in the UK?</div>
+      <p class="fan-a">June is the hardest for the Isha/Fajr sleep window. November–December are hardest for working professionals due to mid-afternoon Maghrib timing inside business hours.</p>
+    </div>
+    <div class="fan-card">
+      <div class="fan-q">How many prayers must I pray during a working day in the UK?</div>
+      <p class="fan-a">This varies from 1 (in summer, when afternoon prayers fall after 5 pm) to 3 (in winter, when Dhuhr, Asr, and Maghrib all fall between noon and 4 pm).</p>
+    </div>
+    <div class="fan-card">
+      <div class="fan-q">Does Isha ever not exist in the UK?</div>
+      <p class="fan-a">In extreme northern UK locations (Scotland, above ~57°N), true astronomical twilight does not fully disappear in June, meaning Isha technically never arrives under strict calculation. Most UK scholars apply the "one-seventh of night" rule in those cases.</p>
+    </div>
+    <div class="fan-card">
+      <div class="fan-q">How does London compare to Edinburgh or Manchester for prayer difficulty?</div>
+      <p class="fan-a">Edinburgh (55.9°N) is even more extreme: summer Fajr can be before 2:30 am and Isha after 11:30 pm. Manchester (53.5°N) sits between London and Edinburgh in difficulty. London is bad; Scotland is worse.</p>
+    </div>
+    <div class="fan-card">
+      <div class="fan-q">What is the shortest gap between Fajr and Isha in London?</div>
+      <p class="fan-a">Around June 21st (summer solstice), Isha ends and Fajr begins just ~3 hours 21 minutes later — the narrowest nocturnal window of the year.</p>
+    </div>
+    <div class="fan-card">
+      <div class="fan-q">Can you pray Dhuhr and Asr together at work in London?</div>
+      <p class="fan-a">The Hanafi madhab generally does not permit combining prayers outside travel. However, in months when Asr falls very close to Dhuhr (1h 41m gap in November–December), prayers can be prayed consecutively with minimal break between them.</p>
+    </div>
+    <div class="fan-card">
+      <div class="fan-q">When is the best month to visit London as a Muslim?</div>
+      <p class="fan-a">From a prayer logistics perspective: September to November. Night gaps are comfortable (8–13 hours), prayers don't intrude on standard work hours too severely, and Isha falls at reasonable evening times (7–9 pm).</p>
+    </div>
+  </div>
+
+  <!-- ── A DAY IN JUNE ── -->
+  <h2>A Day in the Life: June 15th, London</h2>
+  <p>To make these numbers tangible, here is what a practising Muslim's complete prayer schedule looks like on the most challenging day of the year in London:</p>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot" style="background:#9333ea;"></div>
+      <div class="tl-time">2:43 am — FAJR</div>
+      <p class="tl-desc">Dawn prayer. You were asleep by 11:30 pm after Isha. You have slept barely 3 hours. Alarm goes off in darkness. Wudu, two rak'ahs Sunnah, two rak'ahs Fard. Back to sleep by 3:00 am.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:#f59e0b;"></div>
+      <div class="tl-time">4:43 am — Sunrise</div>
+      <p class="tl-desc">Sun rises. If you have a commute starting at 6:30–7:00 am, your second sleep window is only about 90 minutes. Many Muslims report not sleeping again at all.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:#2d6b6b;"></div>
+      <div class="tl-time">1:08 pm — DHUHR</div>
+      <p class="tl-desc">Midday prayer. London office workers typically pray this during lunch. 10–15 minutes needed including wudu. Most prayer rooms near City offices are accessible at this hour.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:#d97706;"></div>
+      <div class="tl-time">5:45 pm — ASR</div>
+      <p class="tl-desc">Afternoon prayer. Conveniently falls after standard office hours. Possible to pray before the commute home or en route.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:#dc2626;"></div>
+      <div class="tl-time">9:35 pm — MAGHRIB</div>
+      <p class="tl-desc">Sunset prayer. Falls in the middle of the evening. Dinner must be scheduled either before or well after. The British summer evening is in full light at this hour — sunset feels late by social norms.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:#1e1b4b;"></div>
+      <div class="tl-time">11:05–11:22 pm — ISHA</div>
+      <p class="tl-desc">Night prayer. The household is winding down. Children (if any) have long been asleep. You pray and must be in bed within the next 20–30 minutes to get even 3 hours before Fajr returns.</p>
+    </div>
+  </div>
+
+  <div class="callout callout-night">
+    <strong>The Total Sleep Arithmetic</strong>
+    On June 15th: Isha ends ~11:30 pm → Fajr at 2:43 am = 3h 13 min. After Fajr → must wake by 6:30 am for commute = 3h 30 min. Total theoretical sleep: under 7 hours, split across two broken windows. In practice, the first window is often under 3 hours. Over the course of a week, cumulative sleep debt accumulates rapidly.
+  </div>
+
+  <!-- ── CONCLUSION ── -->
+  <h2>The Verdict: Which Month Is Actually the Hardest?</h2>
+
+  <p>There is no single "hardest" month — the difficulty depends entirely on what you are measuring. But here is the honest summary:</p>
+
+  <p><strong>June is the hardest for sleep and physical recovery.</strong> The Isha–Fajr gap of under three and a half hours makes biologically sufficient rest nearly impossible for anyone with a standard morning schedule. No other month in London comes close to this physiological pressure.</p>
+
+  <p><strong>November and December are the hardest for workplace integration.</strong> Three prayers fall inside or at the edges of a 9–5 workday. Maghrib at 3:45–4:00 pm is harder to navigate in a professional setting than any evening prayer, because most workplaces have no formal mid-afternoon prayer break provision.</p>
+
+  <p><strong>May is the hidden hardest month</strong> — the month most Muslims don't prepare for. Fajr has already crept to 3:44 am but the shock of summer has not yet fully registered. Isha is pushing past 11 pm. It combines the approaching extremes of summer without the mental preparation that the June solstice prompts.</p>
+
+  <p>What unites all these months is the fundamental reality of high-latitude Islamic practice: <strong>the faith was crystallised at a latitude of 21°N, and is now lived by millions at 51.5°N</strong>. The astronomical gap between those coordinates does not diminish the practice — but it demands acknowledgment, accommodation, and the kind of plain-language data analysis that prayer timetable websites have long been reluctant to provide.</p>
+
+  <p>Working Muslims in London deserve both accurate times <em>and</em> honest context. This article has tried to offer both.</p>
+
+  <p>Planning your daily schedule around prayer? Use this <a href="https://prayer-times-in-london.onrender.com/" rel="dofollow" target="_blank" style="color:var(--teal);text-decoration:underline;font-weight:600;">London prayer time tool</a> to get precise, up-to-date times for every prayer throughout the year.</p>
+
+</div>
+</article>
+
+<!-- ════════════ FOOTER ════════════ -->
+<footer>
+  <div style="max-width:600px;margin:0 auto;">
+    <p style="color:var(--gold-light);font-family:'Playfair Display',serif;font-size:1rem;margin-bottom:.8rem;">☽ London Prayer Gaps Analysis</p>
+    <p style="color:#d6cfc4;">Times calculated for central London (51.5065°N, 0.1278°W) using the Muslim World League (MWL) method. Mid-month representative times shown. Actual times vary ±10–20 minutes at month edges. Always verify with your local mosque timetable.</p>
+    <p style="color:#d6cfc4;margin-top:1rem;">This article is for informational purposes. For rulings on high-latitude prayer, consult a qualified Islamic scholar or your local mosque.</p>
+
+  </div>
+</footer>
+
+</body>
+</html>
